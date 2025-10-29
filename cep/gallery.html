@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Gallery - ZP School</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Baloo+2&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+  <style>
+    body {
+      font-family: "Times New Roman", Times, serif;
+      background: #f9fafc;
+      margin: 0;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header.unified {
+      background: linear-gradient(90deg, #0077b6, #0096c7);
+      color: white;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: sticky; 
+      top: 0; 
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    header.unified img { 
+      width: 48px; 
+      height: 48px; 
+      border-radius: 50%; 
+      object-fit: cover; 
+      border: 2px solid white;
+    }
+    
+    header.unified h1 { 
+      margin:0; 
+      font-size: 1.6rem; 
+      font-family: 'Baloo 2', cursive;
+    }
+
+    /* Navigation */
+    nav.unified {
+      background: #005fa3;
+      position: relative;
+      display: flex; 
+      justify-content: center; 
+      align-items: center;
+      padding: 0 15px;
+      flex-wrap: wrap;
+    }
+    
+    nav.unified a {
+      color: #fff; 
+      text-decoration:none; 
+      padding: 12px 16px; 
+      font-weight: 600; 
+      position: relative;
+      white-space: nowrap;
+    }
+    
+    nav.unified a::after {
+      content:''; 
+      position:absolute; 
+      width:0; 
+      height:2px; 
+      bottom: 0; 
+      left: 0; 
+      background:#FFB703; 
+      transition:width .3s ease;
+    }
+    
+    nav.unified a:hover::after,
+    nav.unified a.active::after { 
+      width:100%; 
+    }
+    
+    nav.unified a.active { 
+      color:#FFB703; 
+    }
+
+    .lang-select { 
+      appearance: none;
+      background: #ffffff;
+      color: #0077b6;
+      border: 1px solid #cfe8ff;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin: 8px;
+      cursor: pointer;
+      font-family: "Times New Roman", Times, serif;
+      font-weight: 600;
+    }
+
+    /* Gallery Sections */
+    section.gallery-section {
+      padding: 40px 20px;
+    }
+
+    .gallery-section h2 {
+      color: #0077b6;
+      text-align: center;
+      margin-bottom: 30px;
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.8rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    /* Event Cards */
+    .event-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    
+    .event-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+    }
+    
+    .event-logo {
+      width: 100%;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .event-logo::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(0,119,182,0.9), rgba(0,150,199,0.9));
+      z-index: 1;
+    }
+    
+    .event-logo-content {
+      position: relative;
+      z-index: 2;
+      padding: 20px;
+    }
+    
+    .event-logo-icon {
+      font-size: 4.5rem;
+      margin-bottom: 15px;
+      display: block;
+      filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+    }
+    
+    .event-logo-title {
+      font-size: 1.8rem;
+      font-family: 'Baloo 2', cursive;
+      margin: 0;
+      line-height: 1.2;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+    }
+    
+    .event-info {
+      padding: 20px;
+      text-align: center;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    
+    .event-info h3 {
+      margin: 0 0 15px 0;
+      color: #0077b6;
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.5rem;
+    }
+    
+    .event-link {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #0077b6;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+    
+    .event-link:hover {
+      background: #005fa3;
+      text-decoration: none;
+    }
+    
+    /* Event-specific logo backgrounds */
+    .social-service-logo::before {
+      background: linear-gradient(135deg, #2e8b57, #3cb371);
+    }
+    
+    .felicitation-logo::before {
+      background: linear-gradient(135deg, #ff8c00, #ffa500);
+    }
+    
+    .special-event-logo::before {
+      background: linear-gradient(135deg, #9c27b0, #ba68c8);
+    }
+    
+    .national-day-logo::before {
+      background: linear-gradient(135deg, #ff9933, #ffffff, #138808, #000080);
+      background-size: 100% 400%;
+      animation: flagWave 8s linear infinite;
+    }
+    
+    @keyframes flagWave {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 0% 100%; }
+    }
+    
+    /* Modal styles for subpages */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.85);
+      z-index: 2000;
+      overflow-y: auto;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    
+    .modal-content {
+      background-color: white;
+      margin: 20px auto;
+      padding: 20px;
+      width: 95%;
+      max-width: 1100px;
+      border-radius: 15px;
+      position: relative;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    }
+    
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #0077b6;
+      background: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+      transition: background 0.3s ease;
+      z-index: 2001;
+    }
+    
+    .close-modal:hover {
+      background: #f0f0f0;
+    }
+    
+    .event-subpage h2 {
+      color: #0077b6;
+      text-align: center;
+      margin-bottom: 25px;
+      font-family: 'Baloo 2', cursive;
+      font-size: 2.2rem;
+    }
+    
+    .event-subpage .gallery-grid {
+      margin-top: 30px;
+    }
+    
+    /* HORIZONTAL BUTTON CONTAINER */
+    .button-container {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 25px;
+      flex-wrap: wrap;
+    }
+    
+    .back-button {
+      display: inline-block;
+      padding: 12px 24px;
+      background: #0077b6;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background 0.3s ease;
+      text-align: center;
+      min-width: 140px;
+      border: none;
+      cursor: pointer;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 1rem;
+    }
+    
+    .back-button:hover {
+      background: #005fa3;
+    }
+
+    .share-button {
+      display: inline-block;
+      padding: 12px 24px;
+      background: #28a745;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background 0.3s ease;
+      text-align: center;
+      min-width: 140px;
+      border: none;
+      cursor: pointer;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 1rem;
+    }
+    
+    .share-button:hover {
+      background: #218838;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(90deg, #0077b6, #023e8a);
+      color: white;
+      text-align: center;
+      padding: 25px 20px;
+      margin-top: 40px;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .social-links {
+      margin-top: 15px;
+    }
+
+    .social-links a {
+      color: white;
+      margin: 0 10px;
+      font-size: 20px;
+      transition: color 0.3s ease;
+    }
+
+    .social-links a:hover {
+      color: #ffdd00;
+    }
+
+    /* Mobile Responsive Styles */
+    @media (max-width: 768px) {
+      /* Header adjustments */
+      header.unified {
+        padding: 12px 15px;
+        flex-wrap: wrap;
+      }
+      
+      header.unified img { 
+        width: 40px; 
+        height: 40px; 
+      }
+      
+      header.unified h1 { 
+        font-size: 1.3rem; 
+      }
+
+      /* HORIZONTAL NAVIGATION FOR MOBILE */
+      nav.unified {
+        flex-direction: row;
+        padding: 10px 15px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        justify-content: flex-start;
+        white-space: nowrap;
+      }
+      
+      nav.unified::-webkit-scrollbar {
+        display: none;
+      }
+      
+      nav.unified a {
+        padding: 10px 15px;
+        text-align: center;
+        border-bottom: none;
+        border-radius: 6px;
+        background: rgba(255,255,255,0.1);
+        margin: 0 5px;
+        flex-shrink: 0;
+      }
+      
+      .lang-select {
+        width: auto;
+        margin: 0 5px;
+        padding: 10px;
+        flex-shrink: 0;
+      }
+
+      /* Gallery sections */
+      section.gallery-section {
+        padding: 30px 15px;
+      }
+
+      .gallery-section h2 {
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      /* Event cards */
+      .event-logo {
+        height: 180px;
+      }
+      
+      .event-logo-icon {
+        font-size: 3.5rem;
+      }
+      
+      .event-logo-title {
+        font-size: 1.5rem;
+      }
+      
+      .event-info {
+        padding: 15px;
+      }
+      
+      .event-info h3 {
+        font-size: 1.3rem;
+      }
+
+      /* Modal adjustments */
+      .modal {
+        padding: 10px;
+      }
+      
+      .modal-content {
+        margin: 10px auto;
+        padding: 15px;
+        width: 98%;
+      }
+      
+      .close-modal {
+        top: 10px;
+        right: 15px;
+        width: 35px;
+        height: 35px;
+        font-size: 24px;
+      }
+      
+      .event-subpage h2 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+      }
+      
+      .event-subpage .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-top: 20px;
+      }
+      
+      /* HORIZONTAL BUTTONS FOR MOBILE */
+      .button-container {
+        flex-direction: row;
+        gap: 10px;
+        margin-top: 20px;
+      }
+      
+      .back-button,
+      .share-button {
+        padding: 14px 20px;
+        font-size: 1rem;
+        min-width: 120px;
+        flex: 1;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header.unified {
+        padding: 10px 12px;
+      }
+      
+      header.unified h1 { 
+        font-size: 1.1rem; 
+      }
+      
+      header.unified img { 
+        width: 35px; 
+        height: 35px; 
+      }
+
+      nav.unified {
+        padding: 8px 12px;
+      }
+      
+      nav.unified a {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+        margin: 0 3px;
+      }
+
+      .lang-select {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+      }
+
+      section.gallery-section {
+        padding: 25px 12px;
+      }
+
+      .gallery-section h2 {
+        font-size: 1.4rem;
+      }
+
+      .event-logo {
+        height: 160px;
+      }
+      
+      .event-logo-icon {
+        font-size: 3rem;
+      }
+      
+      .event-logo-title {
+        font-size: 1.3rem;
+      }
+      
+      .event-info h3 {
+        font-size: 1.2rem;
+      }
+
+      .modal-content {
+        padding: 12px;
+      }
+      
+      .event-subpage h2 {
+        font-size: 1.6rem;
+      }
+      
+      .close-modal {
+        top: 8px;
+        right: 12px;
+        width: 32px;
+        height: 32px;
+        font-size: 20px;
+      }
+
+      /* HORIZONTAL BUTTONS FOR SMALL MOBILE */
+      .button-container {
+        gap: 8px;
+      }
+      
+      .back-button,
+      .share-button {
+        padding: 12px 16px;
+        font-size: 0.9rem;
+        min-width: 110px;
+      }
+
+      footer {
+        padding: 20px 15px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      header.unified h1 { 
+        font-size: 1rem; 
+      }
+      
+      header.unified img { 
+        width: 32px; 
+        height: 32px; 
+      }
+
+      nav.unified a {
+        padding: 6px 10px;
+        font-size: 0.85rem;
+      }
+
+      .event-logo {
+        height: 140px;
+      }
+      
+      .event-logo-icon {
+        font-size: 2.5rem;
+      }
+      
+      .event-logo-title {
+        font-size: 1.1rem;
+      }
+      
+      .event-info h3 {
+        font-size: 1.1rem;
+      }
+
+      .event-subpage h2 {
+        font-size: 1.4rem;
+      }
+
+      /* HORIZONTAL BUTTONS FOR VERY SMALL MOBILE */
+      .button-container {
+        flex-direction: row;
+        gap: 6px;
+      }
+      
+      .back-button,
+      .share-button {
+        padding: 10px 14px;
+        font-size: 0.85rem;
+        min-width: 100px;
+      }
+    }
+
+    /* Touch-friendly improvements */
+    @media (max-width: 768px) {
+      .event-card, 
+      .event-link, 
+      .back-button, 
+      .share-button,
+      .close-modal,
+      nav.unified a {
+        min-height: 44px;
+      }
+      
+      .event-card {
+        cursor: default;
+      }
+    }
+
+    /* Prevent body scroll when modal is open */
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    /* Focus styles for accessibility */
+    a:focus, button:focus, select:focus, .event-card:focus {
+      outline: 3px solid rgba(255, 221, 0, 0.8);
+      outline-offset: 2px;
+    }
+  @media (max-width: 768px) {
+  /* Subpage modal container */
+  .modal {
+    padding: 10px !important;
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 2000;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Subpage content box */
+  .modal-content {
+    max-width: 100% !important;
+    margin: 20px auto !important;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    width: 95%;
+    padding: 15px;
+  }
+
+  /* Subpage header */
+  .modal-content > div:first-child {
+    padding: 12px 15px !important;
+    background: #0077b6;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: -15px -15px 15px -15px;
+  }
+
+  .event-subpage h2 {
+    margin: 0 !important;
+    font-family: 'Baloo 2', cursive !important;
+    font-size: 1.2rem !important;
+    line-height: 1.3;
+    color: white;
+  }
+
+  /* Close button */
+  .close-modal {
+    background: transparent !important;
+    border: 0 !important;
+    color: #fff !important;
+    font-size: 1.5rem !important;
+    cursor: pointer;
+    padding: 5px !important;
+    min-width: 40px;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: static !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* Content area */
+  .event-subpage {
+    padding: 0 !important;
+    color: #333;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    line-height: 1.5;
+  }
+
+  /* Paragraph text */
+  .event-subpage p {
+    margin-top: 0;
+    font-size: 0.95rem;
+    text-align: justify;
+    margin-bottom: 15px;
+  }
+
+  /* Image grid - single column on mobile */
+  .event-subpage .gallery-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 15px !important;
+    margin-top: 20px !important;
+  }
+
+  .event-subpage .gallery-grid img {
+    width: 100% !important;
+    height: 200px !important;
+    object-fit: cover !important;
+    border-radius: 8px !important;
+    display: block;
+  }
+
+  /* Action buttons - HORIZONTAL LAYOUT */
+  .button-container {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 10px !important;
+    margin-top: 20px !important;
+    justify-content: center !important;
+    flex-wrap: wrap;
+  }
+
+  .back-button,
+  .share-button {
+    background: #ffdd00 !important;
+    border: 0 !important;
+    padding: 12px 20px !important;
+    border-radius: 8px !important;
+    cursor: pointer !important;
+    font-weight: 600 !important;
+    color: #333 !important;
+    font-size: 1rem !important;
+    min-height: 44px;
+    flex: 1;
+    min-width: 120px;
+    max-width: 200px;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .share-button {
+    background: #0077b6 !important;
+    color: white !important;
+  }
+}
+
+/* Small phone optimizations for subpages */
+@media (max-width: 480px) {
+  .modal {
+    padding: 5px !important;
+  }
+
+  .modal-content {
+    margin: 10px auto !important;
+    width: 98%;
+    padding: 12px;
+  }
+
+  .modal-content > div:first-child {
+    padding: 10px 12px !important;
+  }
+
+  .event-subpage h2 {
+    font-size: 1.1rem !important;
+  }
+
+  .event-subpage p {
+    font-size: 0.9rem;
+  }
+
+  .event-subpage .gallery-grid img {
+    height: 180px !important;
+  }
+
+  .button-container {
+    gap: 8px !important;
+  }
+
+  .back-button,
+  .share-button {
+    padding: 10px 16px !important;
+    font-size: 0.9rem !important;
+    min-width: 110px;
+  }
+}
+
+/* Very small screen optimizations for subpages */
+@media (max-width: 360px) {
+  .event-subpage h2 {
+    font-size: 1rem !important;
+  }
+
+  .event-subpage p {
+    font-size: 0.85rem;
+  }
+
+  .event-subpage .gallery-grid img {
+    height: 160px !important;
+  }
+
+  .button-container {
+    gap: 6px !important;
+  }
+
+  .back-button,
+  .share-button {
+    padding: 8px 12px !important;
+    font-size: 0.85rem !important;
+    min-width: 100px;
+  }
+}
+
+/* Prevent body scroll when modal is open */
+body.modal-open {
+  overflow: hidden;
+}
+  </style>
+</head>
+<body>
+
+  <header class="unified">
+    <a href="index.html"><img src="logo.jpg" alt="School Logo"></a>
+    <h1>Zilla Parishad School</h1>
+  </header>
+
+  <nav class="unified">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="academics.html">Academics</a>
+    <a href="gallery.html" class="active">Gallery</a>
+    <select id="languageSwitcher" class="lang-select">
+      <option value="en" selected>English</option>
+      <option value="mr">Marathi</option>
+      <option value="hi">Hindi</option>
+    </select>
+  </nav>
+
+  <section class="gallery-section">
+    <h2>Social Service</h2>
+    <div class="gallery-grid">
+      <div class="event-card" onclick="openEventModal('social-service')">
+        <div class="event-logo social-service-logo">
+          <div class="event-logo-content">
+            <span class="event-logo-icon">🌱</span>
+            <h2 class="event-logo-title">Social Service Initiative</h2>
+          </div>
+        </div>
+        <div class="event-info">
+          <h3>Tree Plantation Drive</h3>
+          <a href="#" class="event-link">View Details</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery-section">
+    <h2>Felicitation Ceremony</h2>
+    <div class="gallery-grid">
+      <div class="event-card" onclick="openEventModal('felicitation-ceremony')">
+        <div class="event-logo felicitation-logo">
+          <div class="event-logo-content">
+            <span class="event-logo-icon">🏆</span>
+            <h2 class="event-logo-title">Felicitation Ceremony</h2>
+          </div>
+        </div>
+        <div class="event-info">
+          <h3>Annual Awards Ceremony</h3>
+          <a href="#" class="event-link">View Details</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery-section">
+    <h2>Special Event</h2>
+    <div class="gallery-grid">
+      <div class="event-card" onclick="openEventModal('special-event')">
+        <div class="event-logo special-event-logo">
+          <div class="event-logo-content">
+            <span class="event-logo-icon">🎉</span>
+            <h2 class="event-logo-title">Annual Day Celebration</h2>
+          </div>
+        </div>
+        <div class="event-info">
+          <h3>Annual Day Performance</h3>
+          <a href="#" class="event-link">View Details</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery-section">
+    <h2>National Day</h2>
+    <div class="gallery-grid">
+      <div class="event-card" onclick="openEventModal('national-day')">
+        <div class="event-logo national-day-logo">
+          <div class="event-logo-content">
+            <span class="event-logo-icon">🇮🇳</span>
+            <h2 class="event-logo-title">Republic Day Celebration</h2>
+          </div>
+        </div>
+        <div class="event-info">
+          <h3>Republic Day Celebration</h3>
+          <a href="#" class="event-link">View Details</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal for Social Service Event -->
+  <div id="social-service-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeEventModal('social-service')">&times;</span>
+      <div class="event-subpage">
+        <h2>Social Service Initiative</h2>
+        <div class="gallery-grid">
+          <img src="tree1.jpg">
+          <img src="tree2.jpg">
+          <img src="tree3.jpg">
+          <img src="tree4.jpg">
+          <img src="tree5.jpg">
+          <img src="tree6.jpg">
+          <img src="tree7.jpg">
+        </div>
+        
+        <a href="#" class="back-button" onclick="closeEventModal('social-service')">Back to Gallery</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for Felicitation Ceremony -->
+  <div id="felicitation-ceremony-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeEventModal('felicitation-ceremony')">&times;</span>
+      <div class="event-subpage">
+        <h2>Felicitation Ceremony</h2>
+        <div class="gallery-grid">
+          <img src="fc1.jpg">
+          <img src="fc2.jpg">
+          <img src="fc3.jpg">
+          <img src="fc4.jpg">
+          <img src="fc5.jpg">
+          <img src="fc6.jpg">
+          <img src="fc7.jpg">
+        </div>
+        
+        <a href="#" class="back-button" onclick="closeEventModal('felicitation-ceremony')">Back to Gallery</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for Special Event -->
+  <div id="special-event-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeEventModal('special-event')">&times;</span>
+      <div class="event-subpage">
+        <h2>Annual Day Celebration</h2>
+        <div class="gallery-grid">
+          <img src="s1.jpg">
+          <img src="s2.jpg">
+          <img src="s3.jpg">
+          <img src="s4.jpg">
+          <img src="s5.jpg">
+          <img src="s6.jpg">
+        </div>
+        
+        <a href="#" class="back-button" onclick="closeEventModal('special-event')">Back to Gallery</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for National Day -->
+  <div id="national-day-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeEventModal('national-day')">&times;</span>
+      <div class="event-subpage">
+        <h2>Republic Day Celebration</h2>
+        <div class="gallery-grid">
+          <img src="c1.jpg">
+          <img src="c3.jpg">
+          <img src="c4.jpg">
+          <img src="c5.jpg">
+          <img src="c6.jpg">
+        </div>
+        
+        <a href="#" class="back-button" onclick="closeEventModal('national-day')">Back to Gallery</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Lal bahadur shastri vidyalaya | All Rights Reserved
+  </footer>
+
+  <script>
+    // Language switcher
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,hi,mr',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+    (function(){
+      const switcher = document.getElementById('languageSwitcher');
+      function setLang(l){ const gt=document.querySelector('.goog-te-combo'); if (gt){ gt.value=l; gt.dispatchEvent(new Event('change')); } }
+      switcher.addEventListener('change', function(){ setLang(this.value); });
+      const interval=setInterval(()=>{ const gt=document.querySelector('.goog-te-combo'); if (gt){ setLang('en'); clearInterval(interval);} },500);
+    })();
+    
+    // Event modal functions
+    function openEventModal(eventId) {
+      document.getElementById(eventId + '-modal').style.display = 'block';
+      document.body.style.overflow = 'hidden'; // Prevent scrolling
+    }
+    
+    function closeEventModal(eventId) {
+      document.getElementById(eventId + '-modal').style.display = 'none';
+      document.body.style.overflow = 'auto'; // Restore scrolling
+    }
+    
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      const modals = document.getElementsByClassName('modal');
+      for (let i = 0; i < modals.length; i++) {
+        if (event.target == modals[i]) {
+          modals[i].style.display = 'none';
+          document.body.style.overflow = 'auto';
+        }
+      }
+    }
+    
+    // Close modal with Escape key
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        const modals = document.getElementsByClassName('modal');
+        for (let i = 0; i < modals.length; i++) {
+          modals[i].style.display = 'none';
+        }
+        document.body.style.overflow = 'auto';
+      }
+    });
+  </script>
+  <script>
+  function openSubPage(evt, id) {
+    if (evt) evt.preventDefault();
+    const el = document.getElementById(id);
+    if (!el) return;
+    
+    el.style.display = 'block';
+    el.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+
+    // Close when clicking outside content
+    el.addEventListener('click', function closeOnOverlay(e) {
+      if (e.target === el) { 
+        closeSubPage(id); 
+        el.removeEventListener('click', closeOnOverlay); 
+      }
+    });
+
+    // Close with Escape key
+    document.addEventListener('keydown', function closeOnEscape(e) {
+      if (e.key === 'Escape') {
+        closeSubPage(id);
+        document.removeEventListener('keydown', closeOnEscape);
+      }
+    });
+  }
+
+  function closeSubPage(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.display = 'none';
+    el.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+  }
+</script>
+
+  <div id="google_translate_element" style="display:none;"></div>
+  <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+</body>
+</html>
